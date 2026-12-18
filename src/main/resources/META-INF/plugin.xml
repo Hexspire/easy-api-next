@@ -1,6 +1,6 @@
 <idea-plugin require-restart="true">
     <id>com.itangcent.idea.plugin.easy-api</id>
-    <name>EasyApi</name>
+    <name>EasyAPI-Next</name>
     <version>3.0.0.252.0</version>
     <vendor email="pentatangcent@gmail.com" url="https://github.com/tangcent">Tangcent</vendor>
 

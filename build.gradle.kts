@@ -189,7 +189,7 @@ tasks.withType<Test>().configureEach {
 intellijPlatform {
     pluginConfiguration {
         id = "com.itangcent.idea.plugin.easy-api"
-        name = "Easyapi"
+        name = "EasyAPI-Next"
         version = project.version.toString()
         description = file("src/main/resources/pluginDescription.html").readText()
         changeNotes = provider {
