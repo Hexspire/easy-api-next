@@ -63,6 +63,17 @@ EasyApi can export API endpoints to Postman, Markdown, cURL, IntelliJ HTTP Clien
 2. Right-click a controller class and select **EasyApi → Export to Hoppscotch**.
 3. The plugin uploads the collection to your Hoppscotch instance.
 
+### Publish to the docs site
+
+The docs site receives the **whole project** catalog and serves it as API documentation.
+
+1. Start the site from the repository: `node docs-portal/server.js` (default `http://127.0.0.1:3780`).
+2. In IDEA, open **Tools → Publish API Docs**, or click **Publish Docs** in the API Explorer toolbar.
+3. Enter the site URL. Leave the token empty unless the site was started with `DOCS_TOKEN`.
+4. After a successful publish, open the documentation link from the notification.
+
+Publishing always re-scans the project. Exporting a subset to the Docs channel still publishes the full catalog, so a partial selection cannot replace the site with an incomplete list.
+
 ---
 
 ## API Explorer

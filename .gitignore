@@ -21,3 +21,6 @@ __pycache__/
 .easyapi/
 /.codegraph/
 .workbuddy/
+docs-portal/data/*.json
+docs-portal/data/*.json.tmp
+docs-portal/node_modules/

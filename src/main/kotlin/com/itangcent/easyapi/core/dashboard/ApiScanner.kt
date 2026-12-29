@@ -101,20 +101,30 @@ class ApiScanner(private val project: Project) {
      *
      * @return List of all discovered API endpoints
      */
-    suspend fun scanAll(): List<ApiEndpoint> {
+    /**
+     * @param indicator reuse an outer progress indicator to avoid a nested dialog.
+     *   When null, this method opens its own progress dialog.
+     */
+    suspend fun scanAll(indicator: ProgressIndicator? = null): List<ApiEndpoint> {
         DumbModeHelper.waitForSmartMode(project)
         LOG.info("Starting API scan...")
-        val endpoints = runWithProgress(project, "Scanning API endpoints...") { indicator ->
-            monitor.onScanStart(indicator)
-            monitor.watchForStuck()
-            try {
-                doScan(indicator)
-            } finally {
-                monitor.onScanEnd()
-            }
+        val endpoints = if (indicator != null) {
+            scanWith(indicator)
+        } else {
+            runWithProgress(project, "Scanning API endpoints...") { scanWith(it) }
         }
         LOG.info("API scan completed, found ${endpoints.size} endpoints")
         return endpoints
+    }
+
+    private suspend fun scanWith(indicator: ProgressIndicator): List<ApiEndpoint> {
+        monitor.onScanStart(indicator)
+        monitor.watchForStuck()
+        return try {
+            doScan(indicator)
+        } finally {
+            monitor.onScanEnd()
+        }
     }
 
     /**

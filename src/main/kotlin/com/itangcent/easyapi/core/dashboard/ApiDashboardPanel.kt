@@ -256,6 +256,9 @@ class ApiDashboardPanel internal constructor(
         val actionGroup = DefaultActionGroup().apply {
             add(RefreshAction())
             add(ExportAction())
+            ActionManager.getInstance()
+                .getAction("com.itangcent.idea.easy_api.actions.PublishDocsAction")
+                ?.let { add(it) }
             addSeparator()
             add(CollapseAllAction())
             add(ExpandAllAction())
@@ -934,11 +937,12 @@ class ApiDashboardPanel internal constructor(
     /** @requires Swing context */
     private fun updateIdleStatus(stale: Boolean = false) {
         val paused = !runtime.isScanningEffective()
+        val count = if (cachedEndpoints.isEmpty()) "No APIs" else "${cachedEndpoints.size} APIs"
         scanStatusLabel.text = when {
-            stale && paused -> "Paused - stale snapshot"
-            stale -> "Stale - showing retained snapshot"
-            paused -> "Paused - showing retained snapshot"
-            else -> ""
+            stale && paused -> "$count · Paused - stale snapshot"
+            stale -> "$count · Stale - showing retained snapshot"
+            paused -> "$count · Paused - showing retained snapshot"
+            else -> count
         }
     }
 

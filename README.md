@@ -23,12 +23,14 @@ Export API endpoints from your source code to multiple formats:
 | **cURL** | ✓ | ✓ | Executable shell script |
 | **HTTP Client** | ✓ | ✓ | IntelliJ HTTP Client scratch file |
 | **OpenAPI** *(Beta)* | ✓ | — | `.json` or `.yaml` OpenAPI 3.0.3 document |
+| **Docs** | ✓ | ✓ | Publishes the full project catalog to the EasyApi docs site |
 
 ### API Dashboard
 
 A built-in tool window that provides a tree view of all API endpoints in your project:
 
-- Browse endpoints organized by module and class
+- Browse every discovered endpoint, with the current API count in the toolbar
+- Publish the whole project catalog to a docs site
 - Search and filter endpoints by path, name, or HTTP method
 - View endpoint details (parameters, headers, body, response)
 - Send HTTP requests directly from the dashboard
@@ -247,7 +249,7 @@ graph TB
 
 - **ExportOrchestrator** — Coordinates the full export pipeline: scans endpoints via `ApiScanner`, then hands them to the selected `Channel` for output
 - **ClassExporter** *(extension point)* — Extracts `ApiEndpoint` models from PSI classes; built-in implementations: Spring MVC, Spring Cloud OpenFeign, JAX-RS, Spring Actuator, gRPC, Custom (rules-driven)
-- **Channel** *(extension point)* — Converts `ApiEndpoint` models to an output format and handles file write / remote upload; built-in channels: Markdown, Postman, cURL, HTTP Client, Hoppscotch *(Beta)*, OpenAPI *(Beta)*. Adding a new output target only requires implementing `Channel` — no core edits
+- **Channel** *(extension point)* — Converts `ApiEndpoint` models to an output format and handles file write / remote upload; built-in channels: Markdown, Postman, cURL, HTTP Client, Hoppscotch *(Beta)*, OpenAPI *(Beta)*, ApiPost *(Beta)*, Docs. Adding a new output target only requires implementing `Channel` — no core edits
 - **ApiIndex** — Caches discovered endpoints for fast search and dashboard access
 - **RuleEngine** — Evaluates rule expressions (Groovy, regex, annotation, tag) to customize parsing behavior
 - **AI Assistant** — Optional built-in agent that inspects the project via PSI tools and authors rule files; see the [Skills](#skills) section for the external-skill equivalent

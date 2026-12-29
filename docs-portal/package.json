@@ -1,0 +1,10 @@
+{
+  "name": "easyapi-docs-portal",
+  "private": true,
+  "type": "module",
+  "description": "Receives EasyApi catalogs and serves them as API documentation.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/portal.test.js"
+  }
+}

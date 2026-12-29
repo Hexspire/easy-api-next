@@ -33,6 +33,7 @@ search this list.
 
 - **Environments settings** → [settings-guide §Environments](settings-guide.md#environments)
 - **Export to Markdown / Postman / cURL / Hoppscotch** → [usage-guide §First Export](usage-guide.md#first-export)
+- **Publish API Docs** → [usage-guide §Publish to the docs site](usage-guide.md#publish-to-the-docs-site)
 - **Expression prefixes (`groovy:`, `#regex:`, `script:`)** → [rule-guide §Expression Prefixes](rule-guide.md#expression-prefixes)
 
 ## F
